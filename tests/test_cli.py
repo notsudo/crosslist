@@ -31,3 +31,4 @@ def test_drafts_writes_one_file_per_item(tmp_path,capsys):
     assert code == 0
     assert(tmp_path / "drafts" / "ebay" / "CL001.txt").exists()
     assert((tmp_path / "drafts" / "ebay" / "CL002.txt").exists())
+    assert (tmp_path / "drafts" / "depop" / "CL001.txt").exists()
