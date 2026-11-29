@@ -2,7 +2,7 @@
 
 Write your clothing listings once, then get them onto eBay, Depop, Vinted and Grailed without typing them four times.
 
-> **Status: v0.1, early.** Right now crosslist reads and checks your listings. Posting to each site is on the roadmap below.
+> **Status: early.** Right now crosslist checks your listings and writes eBay drafts you can paste in. Other sites and posting are on the roadmap below.
 
 ## What it does today
 
@@ -37,6 +37,12 @@ crosslist validate path/to/listings.csv
 ```
 
 It exits with `0` when the file is good and `1` when something is wrong, so it also works in scripts.
+
+```bash
+crosslist drafts path/to/listings.csv
+```
+
+Writes one ready-to-paste eBay draft per item to `drafts/ebay/<sku>.txt`, next to your CSV. Titles over eBay's 80-character limit are reported as errors.
 
 ## Your files
 
