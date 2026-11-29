@@ -1,7 +1,8 @@
 import csv
 from decimal import Decimal, InvalidOperation
 from crosslist.models import Listing, Condition
-
+from pathlib import Path
+from crosslist.photos import find_photos
 
 REQUIRED_COLUMNS = ("sku","title","brand","size","price","condition")
 
@@ -10,6 +11,7 @@ def read_listings(csv_path):
     listings = []
     with open(csv_path, newline="") as file:
         reader = csv.DictReader(file)
+        photos_dir = Path(csv_path).parent / "photos"
         for column in REQUIRED_COLUMNS:
             if column not in reader.fieldnames:
                 raise ValueError(f"Missing Column: {column}")
@@ -29,7 +31,8 @@ def read_listings(csv_path):
                 size=row['size'],
                 price=price,
                 condition=condition,
-                description=row.get('description','')
+                description=row.get('description',''),
+                photos=find_photos(photos_dir, row['sku'])
             )
             listings.append(listing)
     return listings

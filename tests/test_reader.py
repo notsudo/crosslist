@@ -59,3 +59,12 @@ def test_missing_column_names_it(tmp_path):
     csv_file.write_text("sku,title,brand,size,condition,description\n")
     with pytest.raises(ValueError, match="price"):
         read_listings(csv_file)
+
+def test_reader_attaches_photos(tmp_path):
+    csv_file = tmp_path / "listings.csv"
+    csv_file.write_text("sku,title,brand,size,price,condition,description\nCL001,Tee,NiKe,S,23,good,red with a shark on it")
+    (tmp_path/ "photos"/ "CL001").mkdir(parents=True)
+    (tmp_path / "photos" / "CL001"/ "1.jpg").write_bytes(b"")
+    listings = read_listings(csv_file)
+
+    assert [p.name for p in listings[0].photos] == ["1.jpg"]
