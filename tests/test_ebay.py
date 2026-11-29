@@ -21,6 +21,6 @@ def test_format_ebay_has_the_fields():
     assert "PHOTOS: 1.jpg, 2.jpg" in text
 
 def test_format_ebay_rejects_long_title():
-    item= Listing(sku="CL001", title='Vintage Nike Windbreaker' + 81,brand='Nike',size='L',price=Decimal('45.00'),condition=Condition.VERY_GOOD,description='Teal and Purple', photos=[Path("1.jpg"),Path('2.jpg')],)
+    item= Listing(sku="CL001", title='x' * 81,brand='Nike',size='L',price=Decimal('45.00'),condition=Condition.VERY_GOOD,description='Teal and Purple', photos=[Path("1.jpg"),Path('2.jpg')],)
     with pytest.raises(ValueError, match="80"):
         format_ebay(item)
