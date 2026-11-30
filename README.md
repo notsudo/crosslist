@@ -1,4 +1,5 @@
 # crosslist
+![tests](https://github.com/notsudo/crosslist/actions/workflows/tests.yml/badge.svg)
 
 Write your clothing listings once, then get them onto eBay, Depop, Vinted and Grailed without typing them four times.
 
