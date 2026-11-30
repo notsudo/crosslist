@@ -23,7 +23,7 @@ def find_photos(photos_dir,sku):
 def prepare_photo(src, dest):
     try:
         image = Image.open(src)
-    except:
+    except UnidentifiedImageError:
         raise ValueError(f"{src}: is not a readable image")
     image = ImageOps.exif_transpose(image)
     image = image.convert('RGB')
