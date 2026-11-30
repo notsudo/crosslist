@@ -5,11 +5,13 @@ from pathlib import Path
 from crosslist.ebay import format_ebay
 from crosslist.depop import format_depop
 from crosslist.vinted import format_vinted
+from crosslist.grailed import format_grailed
 
 FORMATTERS = {
     "ebay": format_ebay,
     "depop": format_depop,
     "vinted": format_vinted,
+    "grailed": format_grailed,
 }
 
 
