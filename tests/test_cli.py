@@ -1,5 +1,5 @@
 from crosslist.cli import main
-
+from PIL import Image
 
 def test_validate_good_file(tmp_path,capsys):
     csv_file = tmp_path / "listing.csv"
@@ -34,3 +34,13 @@ def test_drafts_writes_one_file_per_item(tmp_path,capsys):
     assert( tmp_path / "drafts" / "depop" / "CL001.txt").exists()
     assert( tmp_path / "drafts" / "vinted" / "CL001.txt").exists()
     assert( tmp_path / "drafts" / "grailed" / "CL001.txt").exists()
+
+def test_photos_writes_prepared_jpgs(tmp_path,capsys):
+    csv_file = tmp_path / "listings.csv"
+    csv_file.write_text("sku,title,brand,size,price,condition\n"
+                        "CL001,Tee,Nike,L,20,good\n")
+    (tmp_path / "photos" / "CL001").mkdir(parents=True)
+    Image.new("RGB", (100,100)).save(tmp_path / "photos" / "CL001" / "1.png")
+
+    main(["photos", str(csv_file)])
+    assert(tmp_path / "prepared" / "CL001" / "1.jpg").exists()

@@ -1,5 +1,5 @@
 import argparse
-
+from crosslist.photos import prepare_photo
 from crosslist.reader import read_listings
 from pathlib import Path
 from crosslist.ebay import format_ebay
@@ -17,7 +17,7 @@ FORMATTERS = {
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="crosslist")
-    parser.add_argument("command", choices=["validate","drafts"])
+    parser.add_argument("command", choices=["validate","drafts","photos"])
     parser.add_argument("csv_path")
     args = parser.parse_args(argv)
     try:
@@ -29,6 +29,15 @@ def main(argv=None):
                 for listing in listings:
                     (out_dir / f"{listing.sku}.txt").write_text(format_draft(listing))
             print(f"{len(listings)} drafts written for {len(FORMATTERS)} sites")
+        elif args.command == "photos":
+            count = 0
+            for listing in listings:
+                out_dir = Path(args.csv_path).parent / "prepared" / listing.sku
+                out_dir.mkdir(parents=True, exist_ok=True)
+                for photo in listing.photos:
+                    prepare_photo(photo, out_dir / f"{photo.stem}.jpg")
+                    count += 1
+            print(f"{count} photos prepared")
         else:
             print(f"{len(listings)} listings OK")
         return 0

@@ -3,7 +3,7 @@ name = "crosslist"
 version = "0.1.0"
 description = "Batch-create clothing listings for Vinted, Grailed, Depop and eBay from one CSV"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["pillow"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
