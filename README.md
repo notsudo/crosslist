@@ -1,9 +1,10 @@
 # crosslist
-![tests](https://github.com/notsudo/crosslist/actions/workflows/tests.yml/badge.svg)
+
+![tests](https://github.com/notsudo/crosslist/actions/workflows/test.yml/badge.svg)
 
 Write your clothing listings once, then get them onto eBay, Depop, Vinted and Grailed without typing them four times.
 
-> **Status: early.** Right now crosslist checks your listings and writes eBay drafts you can paste in. Other sites and posting are on the roadmap below.
+> **Status: early.** Right now crosslist checks your listings and writes drafts you can paste into each site. Posting for you is on the roadmap below.
 
 ## What it does today
 
@@ -43,7 +44,26 @@ It exits with `0` when the file is good and `1` when something is wrong, so it a
 crosslist drafts path/to/listings.csv
 ```
 
-Writes one ready-to-paste eBay draft per item to `drafts/ebay/<sku>.txt`, next to your CSV. Titles over eBay's 80-character limit are reported as errors.
+Writes one ready-to-paste draft per item for each site, next to your CSV:
+
+```
+drafts/
+├── ebay/CL001.txt
+├── depop/CL001.txt
+├── vinted/CL001.txt
+└── grailed/CL001.txt
+```
+
+Each draft uses that site's own condition names. If an item breaks a site's limit, it stops and tells you which one:
+
+| site    | title | description | photos |
+|---------|-------|-------------|--------|
+| eBay    | 80    |             |        |
+| Depop   | no title field (goes in the description) | 1000 | 8 |
+| Vinted  | 80    | 1500        | 20     |
+| Grailed | 80    | 1500        | 18     |
+
+Some of these are set low to be safe while the real limits are confirmed. Category, color and shipping aren't in the CSV yet, so you pick those on the site.
 
 ## Your files
 
@@ -89,7 +109,7 @@ pytest -v
 ## Roadmap
 
 - [x] **v0.1** Read and validate listings and photos (`crosslist validate`)
-- [ ] **v0.2** Ready-to-paste drafts for each platform
+- [x] **v0.2** Ready-to-paste drafts for each platform (`crosslist drafts`)
 - [ ] **v0.3** Photo prep: crop and resize for each site
 - [ ] **v0.4** Post to eBay through its official API
 - [ ] **v0.5** Post to one more site with browser automation, plus a local web page to review listings
