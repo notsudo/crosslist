@@ -10,6 +10,7 @@ Write your clothing listings once, then get them onto eBay, Depop, Vinted and Gr
 
 - Reads a spreadsheet (CSV) of items, one row per item
 - Finds each item's photos in a folder named after its SKU
+- Writes a ready-to-paste draft for each site and shrinks photos for upload
 - Checks everything and tells you exactly what's wrong and on which line:
 
 ```
@@ -65,6 +66,12 @@ Each draft uses that site's own condition names. If an item breaks a site's limi
 
 Some of these are set low to be safe while the real limits are confirmed. Category, color and shipping aren't in the CSV yet, so you pick those on the site.
 
+```bash
+crosslist photos path/to/listings.csv
+```
+
+Makes an upload-ready copy of every photo in `prepared/<sku>/`, next to your CSV. Each one is turned the right way up, shrunk so its longest side is at most 1600px, and saved as a JPEG. Your originals aren't changed. A file that isn't a real image is reported as an error.
+
 ## Your files
 
 Put the CSV and a `photos/` folder side by side:
@@ -110,7 +117,7 @@ pytest -v
 
 - [x] **v0.1** Read and validate listings and photos (`crosslist validate`)
 - [x] **v0.2** Ready-to-paste drafts for each platform (`crosslist drafts`)
-- [ ] **v0.3** Photo prep: crop and resize for each site
+- [x] **v0.3** Photo prep: fix rotation and resize (`crosslist photos`)
 - [ ] **v0.4** Post to eBay through its official API
 - [ ] **v0.5** Post to one more site with browser automation, plus a local web page to review listings
 - [ ] **v1.0** `pip install crosslist`
