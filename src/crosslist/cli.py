@@ -4,10 +4,12 @@ from crosslist.reader import read_listings
 from pathlib import Path
 from crosslist.ebay import format_ebay
 from crosslist.depop import format_depop
+from crosslist.vinted import format_vinted
 
 FORMATTERS = {
     "ebay": format_ebay,
     "depop": format_depop,
+    "vinted": format_vinted,
 }
 
 
@@ -24,7 +26,7 @@ def main(argv=None):
                 out_dir.mkdir(parents=True, exist_ok=True)
                 for listing in listings:
                     (out_dir / f"{listing.sku}.txt").write_text(format_draft(listing))
-            print(f"{len(listings)} drafts written for {len(FORMATTERS)}sites")
+            print(f"{len(listings)} drafts written for {len(FORMATTERS)} sites")
         else:
             print(f"{len(listings)} listings OK")
         return 0
